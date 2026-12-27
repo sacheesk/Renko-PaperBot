@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renko-PaperBot Board</title>
+<style>
+  :root {
+    --bg: #131722; --card: #1e222d; --border: #2a2e39;
+    --text: #d1d4dc; --muted: #787b86; --green: #089981; --red: #f23645;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 16px; max-width: 980px; margin: auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  h1 { font-size: 1.15rem; font-weight: 600; color: #fff; }
+  .sub { font-size: 0.8rem; color: var(--muted); }
+  .regime { padding: 3px 9px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; color: #fff; background: #089981; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+  .kpi-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi-val { font-size: 1.2rem; font-weight: 600; color: #fff; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+  .panel h2 { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 10px; }
+  .signals { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .badge { padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+  .badge.buy { background: rgba(8,153,129,0.18); color: var(--green); border: 1px solid rgba(8,153,129,0.4); }
+  .badge.sell { background: rgba(242,54,69,0.18); color: var(--red); border: 1px solid rgba(242,54,69,0.4); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+  th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.74rem; padding: 8px 6px; border-bottom: 1px solid var(--border); text-transform: uppercase; }
+  td { padding: 9px 6px; border-bottom: 1px solid var(--border); }
+  .sym { font-weight: 600; color: #fff; }
+  .pos { color: var(--green); font-weight: 600; }
+  .neg { color: var(--red); font-weight: 600; }
+  .muted, .empty { color: var(--muted); font-size: 0.84rem; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Renko-PaperBot Board</h1>
+      <div class="sub">Nifty 50: ₹25,280.40 | 200 EMA: ₹24,390.47 | Updated: 27 Dec 2026, 03:38 PM IST</div>
+    </div>
+    <span class="regime">BULLISH</span>
+  </header>
+
+  <div class="grid">
+    <div class="kpi"><div class="kpi-label">Equity</div><div class="kpi-val">₹99,572</div></div>
+    <div class="kpi"><div class="kpi-label">Cash</div><div class="kpi-val">₹73,473</div></div>
+    <div class="kpi"><div class="kpi-label">Open Slots</div><div class="kpi-val">3 / 10 (7 free)</div></div>
+    <div class="kpi"><div class="kpi-label">From Peak</div><div class="kpi-val" style="color:#f23645">-0.43%</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Executed Today</h2>
+    <div class="signals"><span class="muted">BUYS:</span> <span class="muted">None</span></div>
+    <div class="signals"><span class="muted">EXITS:</span> <span class="muted">None</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Open Positions</h2>
+    <table>
+      <thead><tr><th>Symbol</th><th>Qty</th><th>Entry</th><th>LTP</th><th>Unrealized P&amp;L</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="sym">MTARTECH</td>
+          <td>1</td>
+          <td>₹7,360.00</td>
+          <td>₹7,366.50</td>
+          <td class="pos">+₹6 (+0.09%)</td>
+        </tr>
+        <tr>
+          <td class="sym">AEGISLOG</td>
+          <td>6</td>
+          <td>₹1,581.40</td>
+          <td>₹1,576.60</td>
+          <td class="neg">₹-29 (-0.30%)</td>
+        </tr>
+        <tr>
+          <td class="sym">JUBLINGREA</td>
+          <td>14</td>
+          <td>₹691.35</td>
+          <td>₹662.40</td>
+          <td class="neg">₹-405 (-4.19%)</td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Recent Journal</h2>
+    <table>
+      <thead><tr><th>Time (IST)</th><th>Action</th><th>Symbol</th><th>Price</th><th>Net P&amp;L</th></tr></thead>
+      <tbody>
+            <tr>
+              <td class="muted">2026-12-24 11:08:48</td>
+              <td>BUY_PAPER</td>
+              <td class="sym">JUBLINGREA</td>
+              <td>₹691.35</td>
+              <td class="pos">₹0</td>
+            </tr>
+            <tr>
+              <td class="muted">2026-12-24 11:08:48</td>
+              <td>BUY_PAPER</td>
+              <td class="sym">AEGISLOG</td>
+              <td>₹1,581.40</td>
+              <td class="pos">₹0</td>
+            </tr>
+            <tr>
+              <td class="muted">2026-12-24 11:08:48</td>
+              <td>BUY_PAPER</td>
+              <td class="sym">MTARTECH</td>
+              <td>₹7,360.00</td>
+              <td class="pos">₹0</td>
+            </tr></tbody>
+    </table>
+  </div>
+</body>
+</html>
