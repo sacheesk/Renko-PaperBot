@@ -1,0 +1,4 @@
+timestamp,action,symbol,qty,price,net_pnl,reason
+2026-12-24 11:08:48,BUY_PAPER,MTARTECH,1,7360.0,0.0,2% Renko Bull + W-HMA55 Cross (Mom=3.442)
+2026-12-24 11:08:48,BUY_PAPER,AEGISLOG,6,1581.4,0.0,2% Renko Bull + W-HMA55 Cross (Mom=2.23)
+2026-12-24 11:08:48,BUY_PAPER,JUBLINGREA,14,691.35,0.0,2% Renko Bull + W-HMA55 Cross (Mom=0.017)
