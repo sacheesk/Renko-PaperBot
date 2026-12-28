@@ -6,35 +6,35 @@
       "symbol": "MTARTECH",
       "qty": 1,
       "entry_price": 7360.0,
-      "ltp": 7258.0,
+      "ltp": 7264.0,
       "entry_date": "2026-12-24"
     },
     {
       "symbol": "AEGISLOG",
       "qty": 6,
       "entry_price": 1581.4,
-      "ltp": 1551.5999755859375,
+      "ltp": 1543.0,
       "entry_date": "2026-12-24"
     },
     {
       "symbol": "JUBLINGREA",
       "qty": 14,
       "entry_price": 691.35,
-      "ltp": 642.2999877929688,
+      "ltp": 641.6500244140625,
       "entry_date": "2026-12-24"
     },
     {
       "symbol": "SIEMENS",
       "qty": 2,
       "entry_price": 3745.0,
-      "ltp": 3745.0,
+      "ltp": 3783.39990234375,
       "entry_date": "2026-12-28"
     },
     {
       "symbol": "EXIDEIND",
       "qty": 25,
       "entry_price": 412.2,
-      "ltp": 412.2,
+      "ltp": 414.3500061035156,
       "entry_date": "2026-12-28"
     }
   ]
