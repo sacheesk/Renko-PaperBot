@@ -1,9 +1,13 @@
 import math
+from datetime import datetime, timedelta, timezone
+
 import numpy as np
 import pandas as pd
 import yfinance as yf
 
 import config
+
+IST = timezone(timedelta(hours=5, minutes=30))
 
 
 def calc_wma(series, length):
@@ -19,6 +23,35 @@ def calc_hma(series, length=55):
     wma_full = calc_wma(series, length)
     raw = 2.0 * wma_half - wma_full
     return calc_wma(raw, sqrt_len)
+
+
+def get_completed_weekly_close(close_series: pd.Series) -> pd.Series:
+    """
+    Resamples daily closes to Friday weekly closes (W-FRI) and drops the
+    current week's bar if it hasn't actually closed yet (Mon-Thu, or Fri before 3:35 PM IST).
+    Uses IST explicitly so it works identically on both Windows laptop and GitHub Actions (UTC).
+    """
+    weekly = close_series.resample("W-FRI").last().dropna()
+    if weekly.empty:
+        return weekly
+
+    last_bar_date = pd.to_datetime(close_series.index[-1]).date()
+    last_weekly_label = pd.to_datetime(weekly.index[-1]).date()
+    now_ist = datetime.now(IST)
+
+    week_still_open = (
+        (last_weekly_label > last_bar_date)
+        or (
+            last_bar_date == last_weekly_label
+            and now_ist.date() == last_weekly_label
+            and (now_ist.hour < 15 or (now_ist.hour == 15 and now_ist.minute < 35))
+        )
+    )
+
+    if week_still_open:
+        weekly = weekly.iloc[:-1]
+
+    return weekly
 
 
 def build_close_renko_state(closes, brick_pct=0.02):
@@ -75,7 +108,7 @@ def check_nifty_regime():
 
 
 def scan_signals():
-    """Scans Nifty 500 for 2% Close-Renko + Weekly HMA 55 entries and exits."""
+    """Scans Nifty 500 for 2% Close-Renko + completed Weekly HMA 55 entries and exits."""
     symbols = pd.read_csv(config.UNIVERSE_FILE)["Symbol"].dropna().unique().tolist()
     tickers = [f"{s}.NS" for s in symbols]
     print(f"Downloading 2y daily data for {len(tickers)} Nifty 500 stocks...")
@@ -91,6 +124,7 @@ def scan_signals():
             df = data[t][["Close"]].dropna().copy()
             if len(df) < 320:
                 continue
+            df.index = pd.to_datetime(df.index).tz_localize(None)
             close = df["Close"]
             ltp = float(close.iloc[-1])
             latest_prices[s] = ltp
@@ -98,9 +132,9 @@ def scan_signals():
             ema200 = float(close.ewm(span=config.EMA_FILTER_LEN, adjust=False).mean().iloc[-1])
             renko_dir = build_close_renko_state(close, brick_pct=config.BRICK_PCT)
 
-            # Weekly HMA 55 on Friday closes
-            weekly = close.resample("W-FRI").last().dropna()
-            if len(weekly) < 60:
+            # Completed Friday closes only (prevents mid-week / same-day false exits)
+            weekly = get_completed_weekly_close(close)
+            if len(weekly) < config.WEEKLY_HMA_LEN + 5:
                 continue
             w_hma = calc_hma(weekly, length=config.WEEKLY_HMA_LEN)
             w_close_now = float(weekly.iloc[-1])
@@ -108,11 +142,11 @@ def scan_signals():
             w_hma_now = float(w_hma.iloc[-1])
             w_hma_prev = float(w_hma.iloc[-2])
 
-            # Exit condition: Weekly close below Weekly HMA 55
+            # Exit condition: Completed weekly close below Weekly HMA 55
             if w_close_now < w_hma_now:
                 exit_symbols.add(s)
 
-            # Entry condition: Fresh Weekly HMA 55 cross up + green 2% Renko + Stock > 200 EMA
+            # Entry condition: Fresh completed Weekly HMA 55 cross up + green 2% Renko + Stock > 200 EMA
             cross_up = (w_close_prev <= w_hma_prev) and (w_close_now > w_hma_now)
             if cross_up and renko_dir == 1 and ltp > ema200:
                 ret_12m = (close.iloc[-1] / close.iloc[-252]) - 1.0
