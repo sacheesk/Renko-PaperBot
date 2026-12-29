@@ -1,5 +1,5 @@
 {
-  "cash": 26582.960000000006,
+  "cash": 33278.810304412844,
   "peak_equity": 100000.00000000001,
   "positions": [
     {
@@ -24,20 +24,6 @@
       "entry_date": "2026-12-24"
     },
     {
-      "symbol": "SIEMENS",
-      "qty": 2,
-      "entry_price": 3745.0,
-      "ltp": 3791.0,
-      "entry_date": "2026-12-28"
-    },
-    {
-      "symbol": "EXIDEIND",
-      "qty": 25,
-      "entry_price": 412.2,
-      "ltp": 409.20001220703125,
-      "entry_date": "2026-12-28"
-    },
-    {
       "symbol": "SHRIPISTON",
       "qty": 2,
       "entry_price": 4718.6,
@@ -56,6 +42,13 @@
       "qty": 7,
       "entry_price": 1564.0,
       "ltp": 1591.0,
+      "entry_date": "2026-12-29"
+    },
+    {
+      "symbol": "YESBANK",
+      "qty": 522,
+      "entry_price": 21.21,
+      "ltp": 21.21,
       "entry_date": "2026-12-29"
     }
   ]
