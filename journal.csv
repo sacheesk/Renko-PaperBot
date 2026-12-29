@@ -8,3 +8,4 @@ timestamp,action,symbol,qty,price,net_pnl,reason
 2026-12-29 11:09:12,BUY_PAPER,SHRIPISTON,2,4718.6,0.0,2% Renko Bull + W-HMA55 Cross (Mom=1.34)
 2026-12-29 11:09:12,BUY_PAPER,GLAXO,3,2892.9,0.0,2% Renko Bull + W-HMA55 Cross (Mom=0.578)
 2026-12-29 11:09:12,BUY_PAPER,AFFLE,7,1564.0,0.0,2% Renko Bull + W-HMA55 Cross (Mom=-0.175)
+2026-12-29 16:07:38,SELL_PAPER,BHEL,24,454.0,-30.84,Weekly Close < HMA 55
