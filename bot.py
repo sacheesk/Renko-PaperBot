@@ -79,5 +79,5 @@ def generate_dashboard(state, nifty_ltp, nifty_ema, bullish, equity, executed_bu
     open_count = len(positions)
     free_slots = max(0, config.MAX_SLOTS - open_count)
     peak = state.get("peak_equity", equity)
-    dd_pct =
+    dd_pct = ((equity - peak) / peak * 100.0) if peak > 0 else 0.0
 
