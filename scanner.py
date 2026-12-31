@@ -146,12 +146,14 @@ def scan_signals():
             if w_close_now < w_hma_now:
                 exit_symbols.add(s)
 
-            # Entry condition: Fresh completed Weekly HMA 55 cross up + green 2% Renko + Stock > 200 EMA
+            # Entry condition: Fresh completed Weekly HMA 55 cross up + green 2% Renko + Stock > 200 EMA + Positive Momentum
             cross_up = (w_close_prev <= w_hma_prev) and (w_close_now > w_hma_now)
             if cross_up and renko_dir == 1 and ltp > ema200:
                 ret_12m = (close.iloc[-1] / close.iloc[-252]) - 1.0
                 vol_ann = close.pct_change().rolling(252).std().iloc[-1] * np.sqrt(252)
                 mom_score = float(ret_12m / vol_ann) if vol_ann and vol_ann > 0 else 0.0
+                if mom_score <= 0:
+                    continue
                 buy_signals.append({
                     "symbol": s,
                     "price": round(ltp, 2),
