@@ -6,28 +6,28 @@
       "symbol": "MTARTECH",
       "qty": 1,
       "entry_price": 7360.0,
-      "ltp": 7188.0,
+      "ltp": 7138.0,
       "entry_date": "2026-12-24"
     },
     {
       "symbol": "AEGISLOG",
       "qty": 6,
       "entry_price": 1581.4,
-      "ltp": 1660.5999755859375,
+      "ltp": 1663.0999755859375,
       "entry_date": "2026-12-24"
     },
     {
       "symbol": "JUBLINGREA",
       "qty": 14,
       "entry_price": 691.35,
-      "ltp": 625.0499877929688,
+      "ltp": 625.6500244140625,
       "entry_date": "2026-12-24"
     },
     {
       "symbol": "YESBANK",
       "qty": 522,
       "entry_price": 21.21,
-      "ltp": 21.020000457763672,
+      "ltp": 21.329999923706055,
       "entry_date": "2026-12-29"
     }
   ]
